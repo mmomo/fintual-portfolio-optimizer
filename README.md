@@ -6,11 +6,17 @@ API REST que recibe retornos diarios y devuelve los pesos del portafolio con may
 ## Uso
 
 ```bash
-curl -X POST https://TODO-URL/optimize-portfolio \
+curl -X POST https://fintual-portfolio-optimizer-pcyl.onrender.com/optimize-portfolio \
   -F "file=@returns.csv" \
   -F "risk_level=0.15" \
   -F "max_weight=0.15"
 ```
+
+
+## Link al servicio
+https://fintual-portfolio-optimizer-pcyl.onrender.com
+
+Al estar en versión gratuita tarda un poco en cargar la primera vez.
 
 | Parámetro | Significado |
 |---|---|
@@ -42,7 +48,6 @@ Maximiza el retorno esperado anual, sujeto a:
 - No considera costos de transacción, impuestos ni el portafolio actual.
 - Descarta las fechas en que falta el retorno de algún activo.
 
-**Próximos pasos:** comparar con CVaR, usar una covarianza con *shrinkage* y evaluar los resultados fuera de muestra.
 
 ## Ejecutar localmente
 
@@ -51,4 +56,4 @@ docker build -t fintual-optimizer .
 docker run --rm -p 8000:8000 fintual-optimizer
 ```
 
-Abrir http://localhost:8000/docs.
+Abrir http://localhost:8000/docs
